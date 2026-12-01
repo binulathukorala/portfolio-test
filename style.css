@@ -88,35 +88,14 @@ h1 {
   transition: transform 0.2s, background 0.2s;
 }
 .btn:hover { transform: translateY(-3px); }
-.btn-outline { background: transparent; color: var(--text); border-color: var(--line); margin-left: 12px; }
+.btn-outline { background: transparent; color: var(--text); border-color: var(--line); }
 .btn-outline:hover { border-color: var(--accent); }
-.btn-glass-frosted {
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  color: var(--text);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+.btn-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
 }
-.btn-glass-frosted:hover {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.4);
-  transform: translateY(-3px);
-}
-.btn-glass-clear {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  color: var(--text);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-.btn-glass-clear:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.3);
-  transform: translateY(-3px);
-}
-
 /* ---------- 6. WORK CATEGORIES ---------- */
 main { padding: 0 5vw; }
 .category { padding: 80px 0; border-top: 1px solid var(--line); }
