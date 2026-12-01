@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<!--
+  index.html = the STRUCTURE and CONTENT of your site.
+  Think of it as the skeleton: headings, text, images, links.
+  Tags look like <tag> ... </tag>. Most things you see on screen are one tag.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the site scale properly on phones. Never delete this line. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Binul Athukorala | Graphic Designer & Photo Editor</title>
+  <meta name="description" content="Portfolio of Binul Athukorala: social media design, event promotion, merch and photo editing.">
+
+  <!-- Fonts from Google Fonts (needs internet, which GitHub Pages visitors have) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Connects the design file. Must match the file name exactly. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ========== NAVIGATION BAR ========== -->
+  <header class="nav">
+    <a href="#top" class="logo">BA.</a>
+    <nav>
+      <!-- href="#work" jumps to the element that has id="work" -->
+      <a href="#work">Work</a>
+      <a href="#case-studies">Case studies</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ========== HERO (first thing people see) ========== -->
+  <section class="hero" id="top">
+    <p class="eyebrow">Graphic design &middot; Photo editing &middot; Sri Lanka</p>
+    <h1>Binul<br>Athukorala<span class="dot">.</span></h1>
+    <p class="intro">
+      I design posts, posters and merch graphics that people actually stop to look at.
+      Real work for real audiences, built across university media teams and a faculty
+      content system I maintained for months.
+    </p>
+    <a class="btn" href="#work">See the work</a>
+  </section>
+
+  <!-- ========== WORK ========== -->
+  <main id="work">
+
+    <!--
+      Every category below is a <section class="category">.
+      To add a piece: copy one <figure class="work"> block, paste it inside the
+      grid, and swap the placeholder for your image (see the comment in the first block).
+    -->
+
+    <!-- Category 1 -->
+    <section class="category">
+      <div class="cat-head">
+        <span class="num">01</span>
+        <h2>Event Promotion</h2>
+      </div>
+      <p class="cat-desc">Announcements, countdowns and stall promos.</p>
+      <div class="grid">
+
+        <figure class="work">
+          <!--
+            TO ADD YOUR IMAGE: delete the line below that says "placeholder"
+            and put this in its place:
+            <img src="images/event-1.jpg" alt="Event poster for [Association]" loading="lazy">
+            - src = where the image file is
+            - alt = a description (helps accessibility and Google)
+            - loading="lazy" = only loads when scrolled to, so the site stays fast
+          -->
+          <div class="placeholder">Image 1</div>
+          <figcaption>Event poster &middot; [Association name]</figcaption>
+        </figure>
+
+        <figure class="work">
+          <div class="placeholder">Image 2</div>
+          <figcaption>Countdown post &middot; [Association name]</figcaption>
+        </figure>
+
+        <figure class="work">
+          <div class="placeholder">Image 3</div>
+          <figcaption>Stall promo &middot; [Association name]</figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- Category 2 -->
+    <section class="category">
+      <div class="cat-head">
+        <span class="num">02</span>
+        <h2>Merch &amp; Launches</h2>
+      </div>
+      <p class="cat-desc">T-shirt launches, size charts and product posts.</p>
+      <div class="grid">
+        <figure class="work"><div class="placeholder">Image 1</div><figcaption>T-shirt launch &middot; [Association name]</figcaption></figure>
+        <figure class="work"><div class="placeholder">Image 2</div><figcaption>Size chart &middot; [Association name]</figcaption></figure>
+        <figure class="work"><div class="placeholder">Image 3</div><figcaption>Pre-order post &middot; [Association name]</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Category 3 -->
+    <section class="category">
+      <div class="cat-head">
+        <span class="num">03</span>
+        <h2>Content Systems</h2>
+      </div>
+      <p class="cat-desc">Templates built once and kept consistent for months: the faculty noticeboard.</p>
+      <div class="grid">
+        <figure class="work"><div class="placeholder">Image 1</div><figcaption>Noticeboard template &middot; Week A</figcaption></figure>
+        <figure class="work"><div class="placeholder">Image 2</div><figcaption>Noticeboard template &middot; Week B</figcaption></figure>
+        <figure class="work"><div class="placeholder">Image 3</div><figcaption>Noticeboard template &middot; Week C</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Category 4 -->
+    <section class="category">
+      <div class="cat-head">
+        <span class="num">04</span>
+        <h2>Occasion Posts</h2>
+      </div>
+      <p class="cat-desc">Poya days, festivals and greetings.</p>
+      <div class="grid">
+        <figure class="work"><div class="placeholder">Image 1</div><figcaption>Poya day post</figcaption></figure>
+        <figure class="work"><div class="placeholder">Image 2</div><figcaption>Festival greeting</figcaption></figure>
+        <figure class="work"><div class="placeholder">Image 3</div><figcaption>Occasion post</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Category 5 -->
+    <section class="category">
+      <div class="cat-head">
+        <span class="num">05</span>
+        <h2>Quotes &amp; Editorial</h2>
+      </div>
+      <p class="cat-desc">Quote graphics, poems and article layouts.</p>
+      <div class="grid">
+        <figure class="work"><div class="placeholder">Image 1</div><figcaption>Quote graphic</figcaption></figure>
+        <figure class="work"><div class="placeholder">Image 2</div><figcaption>Poem graphic</figcaption></figure>
+        <figure class="work"><div class="placeholder">Image 3</div><figcaption>Article layout</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Category 6 -->
+    <section class="category">
+      <div class="cat-head">
+        <span class="num">06</span>
+        <h2>Concept Work</h2>
+      </div>
+      <p class="cat-desc">Personal pieces with no one's branding: my own style and T-shirt designs.</p>
+      <div class="grid">
+        <figure class="work"><div class="placeholder">Image 1</div><figcaption>Concept T-shirt design</figcaption></figure>
+        <figure class="work"><div class="placeholder">Image 2</div><figcaption>Concept T-shirt design</figcaption></figure>
+        <figure class="work"><div class="placeholder">Image 3</div><figcaption>Personal project</figcaption></figure>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== CASE STUDIES ========== -->
+  <section class="case-studies" id="case-studies">
+    <h2 class="section-title">Case studies</h2>
+
+    <article class="case">
+      <h3>Faculty Noticeboard</h3>
+      <dl>
+        <dt>The task</dt>
+        <dd>Keep the faculty noticeboard fresh with consistent, on-brand content. [write 1-2 lines]</dd>
+        <dt>What I made</dt>
+        <dd>A reusable template system, updated every [2 weeks] for [X months]. [write 1-2 lines]</dd>
+        <dt>Result</dt>
+        <dd>[Any numbers: reach, consistency, feedback]</dd>
+      </dl>
+    </article>
+
+    <article class="case">
+      <h3>[Second case study title]</h3>
+      <dl>
+        <dt>The task</dt><dd>[...]</dd>
+        <dt>What I made</dt><dd>[...]</dd>
+        <dt>Result</dt><dd>[...]</dd>
+      </dl>
+    </article>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section class="contact" id="contact">
+    <h2>Let's work<br>together<span class="dot">.</span></h2>
+    <p>Have a project in mind? Message me.</p>
+
+    <!--
+      WhatsApp link format: https://wa.me/ then the number with country code, no + and no spaces.
+      Sri Lanka example: 0771234567 becomes 94771234567 (drop the leading 0, add 94).
+      Replace the X's below with your number.
+    -->
+    <a class="btn" href="https://wa.me/94XXXXXXXXX" target="_blank" rel="noopener">WhatsApp me</a>
+
+    <!-- mailto: opens the visitor's email app. Replace the placeholder with your email. -->
+    <a class="btn btn-outline" href="mailto:xxxxxxx@xxxxx.com">xxxxxxx@xxxxx.com</a>
+  </section>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Binul Athukorala</p>
+  </footer>
+
+  <!-- Lightbox: a dark overlay that shows an image large. Hidden until a work image is clicked. -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img src="" alt="">
+  </div>
+
+  <!-- JavaScript goes at the bottom so the page content loads first -->
+  <script src="script.js"></script>
+</body>
+</html>
