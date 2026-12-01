@@ -88,14 +88,9 @@ h1 {
   transition: transform 0.2s, background 0.2s;
 }
 .btn:hover { transform: translateY(-3px); }
-.btn-outline { background: transparent; color: var(--text); border-color: var(--line); }
+.btn-outline { background: transparent; color: var(--text); border-color: var(--line); margin-left: 12pt; }
 .btn-outline:hover { border-color: var(--accent); }
-.btn-group {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  align-items: center;
-}
+
 /* ---------- 6. WORK CATEGORIES ---------- */
 main { padding: 0 5vw; }
 .category { padding: 80px 0; border-top: 1px solid var(--line); }
