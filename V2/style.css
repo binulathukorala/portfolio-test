@@ -105,9 +105,13 @@ h2 { font-family: var(--font-head); font-size: clamp(1.8rem, 5vw, 3rem); letter-
   max-width: 640px;            /* same width limit as .cat-desc */
   margin: -24px 0 36px 44px;   /* top, right, bottom, left (explained below) */
 }
-
-/* inside your existing @media (max-width: 700px) block, add: */
-.cat-note { margin-left: 0; }
+/* when a description is followed by a note, shrink the description's bottom gap */
+.cat-desc:has(+ .cat-note) { margin-bottom: 8px; }
+/* Archive page header: no section number, so no indent, and even spacing */
+.subpage .cat-desc,
+.subpage .cat-note { margin-left: 0; }
+.subpage .category { padding-top: 48px; }
+.subpage .cat-note { margin-bottom: 48px; }
 
 /* CSS GRID: auto-fill makes as many columns as fit, each at least 260px wide.
    On a phone that becomes 1 column automatically. No extra code needed.
@@ -201,6 +205,7 @@ footer { padding: 30px 5vw; text-align: center; color: var(--muted); font-size: 
   .release-pages figcaption { font-size: 0.65rem; padding: 6px; }
   .case { grid-template-columns: 1fr; gap: 8px; }
   .btn-outline { margin: 12px 0 0 0; }
+  .cat-note { margin-left: 0; }
 }
 
 /* ---------- 11. SOCIALS ---------- */
