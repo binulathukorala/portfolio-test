@@ -103,7 +103,7 @@ h2 { font-family: var(--font-head); font-size: clamp(1.8rem, 5vw, 3rem); letter-
   color: var(--muted);
   opacity: 0.7;                /* same faded look as .fine-print */
   max-width: 640px;            /* same width limit as .cat-desc */
-  margin: -24px 0 36px 44px;   /* top, right, bottom, left (explained below) */
+  margin: 0 0 36px 44px;   /* top, right, bottom, left (explained below) */
 }
 /* when a description is followed by a note, shrink the description's bottom gap */
 .cat-desc:has(+ .cat-note) { margin-bottom: 8px; }
