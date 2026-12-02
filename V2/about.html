@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Binul Athukorala</title>
+
+  <!-- PASTE the three Google Fonts <link> lines from index.html here -->
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a href="index.html" class="logo">BA.</a>
+    <nav>
+      <a href="index.html#work">Work</a>
+      <a href="about.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="about">
+
+    <!-- ========== 1. INTRO: photo + text ========== -->
+    <section class="about-hero">
+
+      <!-- "reveal" = fades and slides in when scrolled into view (script.js handles it) -->
+      <div class="photo-frame reveal">
+        <!--
+          PHOTO GUIDE
+          TO ADD YOUR PHOTO:
+            1. Save it as images/about/me.jpg (portrait works best, about 800x1000px, under 300KB).
+            2. Delete the <div class="photo-placeholder"> line below.
+            3. Remove the comment markers around the <img> line to switch it on.
+          TO REPLACE IT LATER:
+            Save the new photo with the SAME file name (me.jpg) and overwrite the old one.
+            No code changes needed. If the old one still shows, hard-refresh (Ctrl+Shift+R).
+            If you use a different file name, change the src below to match.
+          TO ADJUST THE CROP:
+            In style.css, find ".photo-frame img" and change object-position,
+            e.g. "center 20%" shows more of the top of the photo.
+        -->
+        <div class="photo-placeholder">Your photo here<br>(see the guide in the code)</div>
+        <!-- <img src="images/about/me.jpg" alt="Binul Athukorala at an event" width="800" height="1000"> -->
+      </div>
+
+      <!-- style="--delay: 0.15s" staggers the animation so this block appears slightly after the photo -->
+      <div class="about-text reveal" style="--delay: 0.15s">
+        <span class="badge"><span class="pulse"></span>Open to freelance work</span>
+        <h1 class="about-h1">Hi, I'm <span class="accent">Binul</span>.</h1>
+        <p>
+          I'm a graphic designer and photo editor based in Sri Lanka. I make social media posts,
+          event promotions and merch graphics for student associations at NSBM Green University,
+          and I've edited and laid out a recurring faculty noticeboard.
+          [Add one sentence about what you enjoy or how you work.]
+        </p>
+        <div class="btn-row">
+          <a class="btn" href="#contact">Get in touch</a>
+          <a class="btn btn-outline" href="index.html#work">See my work</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 2. TIMELINES ========== -->
+    <section class="about-section">
+      <h2 class="about-title reveal">Experience &amp; Education</h2>
+
+      <div class="timelines">
+
+        <!-- Experience column -->
+        <div class="reveal">
+          <h3 class="tl-heading">Experience</h3>
+          <ol class="timeline">
+
+            <!-- ONE <li> = ONE DOT. Copy a whole <li>...</li> to add an entry. -->
+            <li class="tl-item">
+              <span class="tl-date">[Year] &ndash; Present</span>
+              <h4>Editor &amp; Designer</h4>
+              <p class="tl-org">Faculty Noticeboard &middot; Association of Engineering Linguists</p>
+              <ul>
+                <li>Edited and laid out a recurring noticeboard publication.</li>
+                <li>Designed reusable templates for articles, Did You Know posts and quotes.</li>
+              </ul>
+            </li>
+
+            <li class="tl-item">
+              <span class="tl-date">[Year] &ndash; [Year]</span>
+              <h4>Media Team Member</h4>
+              <p class="tl-org">FREQUENCY Circle of NSBM</p>
+              <ul>
+                <li>Designed stall promos, T-shirt launch posts and recruitment teasers.</li>
+              </ul>
+            </li>
+
+          </ol>
+        </div>
+
+        <!-- Education column -->
+        <div class="reveal" style="--delay: 0.15s">
+          <h3 class="tl-heading">Education</h3>
+          <ol class="timeline">
+
+            <li class="tl-item">
+              <span class="tl-date">[Year] &ndash; [Year]</span>
+              <h4>[Your degree programme]</h4>
+              <p class="tl-org">NSBM Green University</p>
+              <ul>
+                <li>[Optional: a relevant module or project]</li>
+              </ul>
+            </li>
+
+            <li class="tl-item">
+              <span class="tl-date">Ongoing</span>
+              <h4>Self-directed design practice</h4>
+              <p class="tl-org">Photoshop &amp; Illustrator</p>
+              <ul>
+                <li>Practice briefs, poster concepts and tutorials.</li>
+              </ul>
+            </li>
+
+          </ol>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== 3. TOOLS (bento grid) ========== -->
+    <section class="about-section">
+      <h2 class="about-title reveal">Tools I use</h2>
+
+      <!--
+        BENTO RULES: the grid is 4 columns wide. Tile sizes must add up to a full rectangle:
+          tile-lg = 2 wide x 2 tall (4 cells), tile-wide = 2 cells, plain tile = 1 cell.
+        Current total: 4 + 2 + 1 + 1 + 2 + 2 = 12 cells = 4 columns x 3 rows. No gaps.
+        If you add or remove a tile, rebalance the total or you'll get holes.
+        Order = most used to least used.
+      -->
+      <div class="bento reveal">
+        <div class="tile tile-lg ps"><span class="app-icon">Ps</span><span class="tile-name">Photoshop</span></div>
+        <div class="tile tile-wide ai"><span class="app-icon">Ai</span><span class="tile-name">Illustrator</span></div>
+        <div class="tile fg"><span class="app-icon">Fg</span><span class="tile-name">Figma</span></div>
+        <div class="tile cv"><span class="app-icon">Cv</span><span class="tile-name">Canva</span></div>
+        <div class="tile tile-wide note"><span class="tile-name">Always learning something new.</span></div>
+        <a class="tile tile-wide cta" href="#contact">Have a project? Let's talk &rarr;</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- COPY the whole <section class="contact" id="contact"> ... </section> from index.html here -->
+
+  <!-- COPY the <footer>...</footer> from index.html here (it includes <span id="year">) -->
+
+  <script src="script.js"></script>
+</body>
+</html>
