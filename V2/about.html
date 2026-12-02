@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About | Binul Athukorala</title>
 
-  <!-- PASTE the three Google Fonts <link> lines from index.html here -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -41,8 +43,8 @@
             In style.css, find ".photo-frame img" and change object-position,
             e.g. "center 20%" shows more of the top of the photo.
         -->
-        <div class="photo-placeholder">Your photo here<br>(see the guide in the code)</div>
-        <!-- <img src="images/about/me.jpg" alt="Binul Athukorala at an event" width="800" height="1000"> -->
+        <!--<div class="photo-placeholder">Your photo here<br>(see the guide in the code)</div> -->
+      <img src="images/about/me.jpg" alt="Binul Athukorala at an event" width="800" height="1000">
       </div>
 
       <!-- style="--delay: 0.15s" staggers the animation so this block appears slightly after the photo -->
@@ -50,10 +52,9 @@
         <span class="badge"><span class="pulse"></span>Open to freelance work</span>
         <h1 class="about-h1">Hi, I'm <span class="accent">Binul</span>.</h1>
         <p>
-          I'm a graphic designer and photo editor based in Sri Lanka. I make social media posts,
-          event promotions and merch graphics for student associations at NSBM Green University,
-          and I've edited and laid out a recurring faculty noticeboard.
-          [Add one sentence about what you enjoy or how you work.]
+        I'm a first-year undergraduate at NSBM Green University, studying Mechanical and Mechatronics Engineering.
+        Alongside my degree, I work as a graphic designer and editor based in Sri Lanka. I create visual content for student associations at NSBM.
+        I enjoy turning ideas into clean, engaging visuals that people actually stop and look at.
         </p>
         <div class="btn-row">
           <a class="btn" href="#contact">Get in touch</a>
@@ -75,24 +76,33 @@
 
             <!-- ONE <li> = ONE DOT. Copy a whole <li>...</li> to add an entry. -->
             <li class="tl-item">
-              <span class="tl-date">[Year] &ndash; Present</span>
-              <h4>Editor &amp; Designer</h4>
-              <p class="tl-org">Faculty Noticeboard &middot; Association of Engineering Linguists</p>
+              <span class="tl-date">Jun 2026 &ndash; Present</span>
+              <h4>Director of Editorial Coordination</h4>
+              <p class="tl-org">IET On Campus-NSBM Green University</p>
               <ul>
-                <li>Edited and laid out a recurring noticeboard publication.</li>
-                <li>Designed reusable templates for articles, Did You Know posts and quotes.</li>
+                <!-- <li>Edited and laid out a recurring noticeboard publication.</li>
+                <li>Designed reusable templates for articles, Did You Know posts and quotes.</li> -->
               </ul>
             </li>
 
             <li class="tl-item">
-              <span class="tl-date">[Year] &ndash; [Year]</span>
-              <h4>Media Team Member</h4>
-              <p class="tl-org">FREQUENCY Circle of NSBM</p>
+              <span class="tl-date">Jul 2026 &ndash; Present</span>
+              <h4>Co-Editor</h4>
+              <p class="tl-org">Association of Engineering Linguists &middot; NSBM</p>
               <ul>
-                <li>Designed stall promos, T-shirt launch posts and recruitment teasers.</li>
+                <!-- <li>Designed stall promos, T-shirt launch posts and recruitment teasers.</li> -->
               </ul>
             </li>
-
+            
+            <li class="tl-item">
+              <span class="tl-date">Mar 2026 &ndash; Present</span>
+              <h4>Media Team Member</h4>
+              <p class="tl-org">Association of Engineering &middot; NSBM</p>
+              <ul>
+                <!-- <li>Designed stall promos, T-shirt launch posts and recruitment teasers.</li> -->
+              </ul>
+            </li>
+            
           </ol>
         </div>
 
@@ -102,14 +112,15 @@
           <ol class="timeline">
 
             <li class="tl-item">
-              <span class="tl-date">[Year] &ndash; [Year]</span>
-              <h4>[Your degree programme]</h4>
+              <span class="tl-date">Feb 2026 &ndash; Present</span>
+              <h4>BEng (Hons) Mechanical and Mechatronics Engineering</h4>
               <p class="tl-org">NSBM Green University</p>
+          <!--
               <ul>
                 <li>[Optional: a relevant module or project]</li>
-              </ul>
+              </ul> -->
             </li>
-
+<!--
             <li class="tl-item">
               <span class="tl-date">Ongoing</span>
               <h4>Self-directed design practice</h4>
@@ -118,7 +129,7 @@
                 <li>Practice briefs, poster concepts and tutorials.</li>
               </ul>
             </li>
-
+-->
           </ol>
         </div>
 
@@ -148,9 +159,61 @@
 
   </main>
 
-  <!-- COPY the whole <section class="contact" id="contact"> ... </section> from index.html here -->
+    <!-- ========== CONTACT ========== -->
+  <section class="contact" id="contact">
+    <h2>Let's work<br>together<span class="dot">.</span></h2>
+    <p>Have a project in mind? Message me.</p>
 
-  <!-- COPY the <footer>...</footer> from index.html here (it includes <span id="year">) -->
+    <!--
+      WhatsApp link format: https://wa.me/ then the number with country code, no + and no spaces.
+      Sri Lanka example: 0771234567 becomes 94771234567 (drop the leading 0, add 94).
+      Replace the X's below with your number.
+    -->
+    <a class="btn" href="https://wa.me/94770787660" target="_blank" rel="noopener">WhatsApp me</a>
+
+    <!-- mailto: opens the visitor's email app. Replace the placeholder (twice) with your email. -->
+    <a class="btn btn-outline" href="mailto:adbnathukorala@gmail.com">adbnathukorala@gmail.com</a>
+
+    
+ <div class="socials">
+   <a href="https://instagram.com/binulathukorala"
+     target="_blank" rel="noopener"
+     aria-label="Instagram">
+     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+       <title>instagram</title>
+       <path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5a5 5 0 0 1-5 5a5 5 0 0 1-5-5a5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3"/>
+     </svg>
+   </a>
+
+      <a href="https://facebook.com/share/1BNNJmr56h/"
+     target="_blank" rel="noopener"
+     aria-label="Facebook">
+     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+       <title>baseline-facebook</title>
+       <path fill="currentColor" d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95"/>
+     </svg>
+   </a>
+
+      <a href="https://linkedin.com/in/binulathukorala"
+     target="_blank" rel="noopener"
+     aria-label="LinkedIn">
+     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+       <title>linkedin</title>
+       <path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z"/>
+     </svg>
+   </a>
+   
+  </section>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Binul Athukorala</p>
+    <p class="fine-print">
+      *Work shown was created as a media team member for student associations at NSBM Green University.
+    </p>
+    <p class="fine-print">
+      **Logos belong to their respective organisations; their appearance here does not imply endorsement.
+    </p>
+  </footer>
 
   <script src="script.js"></script>
 </body>
