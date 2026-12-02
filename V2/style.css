@@ -245,3 +245,177 @@ footer { padding: 30px 5vw; text-align: center; color: var(--muted); font-size: 
   margin-top: 32px;
   text-align: center;
 }
+
+/* ================= ABOUT PAGE ================= */
+
+.about { padding: 0 5vw; }
+.accent { color: var(--accent); }
+
+/* ---- Scroll reveal: starts hidden and shifted down, JS adds .visible ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: var(--delay, 0s);   /* reads the style="--delay: ..." value, default 0 */
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ---- Intro section ---- */
+.about-hero {
+  display: grid;
+  grid-template-columns: minmax(260px, 380px) 1fr;   /* photo column, then text takes the rest */
+  gap: 64px;
+  align-items: center;
+  min-height: 80vh;
+  padding: 140px 0 60px;
+}
+.about-h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); margin-bottom: 20px; }
+.about-text p { color: var(--muted); max-width: 520px; margin-bottom: 32px; }
+
+/* ---- Photo: arch shape with an offset gold outline ----
+   Shape: top corners are 50% (a half-circle), bottom corners are a small 24px.
+   The slash separates horizontal radii from vertical radii.
+   To change the shape later, edit --arch:  50% = circle,  24px = rounded square. */
+.photo-frame {
+  --arch: 50% 50% 24px 24px / 40% 40% 24px 24px;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;                 /* portrait box */
+}
+.photo-frame::before {                 /* the gold outline sitting behind the photo */
+  content: "";
+  position: absolute; inset: 0;
+  border: 2px solid var(--accent);
+  border-radius: var(--arch);
+  transform: translate(14px, 14px);
+  transition: transform 0.4s ease;
+}
+.photo-frame img,
+.photo-placeholder {
+  position: relative;                  /* sits above the outline */
+  width: 100%; height: 100%;
+  object-fit: cover;                   /* fills the shape without stretching */
+  object-position: center;             /* change to "center 20%" to move the crop */
+  border-radius: var(--arch);
+  display: block;
+  transition: transform 0.4s ease;
+}
+.photo-placeholder {
+  display: grid; place-items: center; text-align: center; padding: 20px;
+  background: var(--surface); color: var(--muted); font-size: 0.9rem;
+}
+.photo-frame:hover::before { transform: translate(22px, 22px); }   /* outline slides away */
+.photo-frame:hover img,
+.photo-frame:hover .photo-placeholder { transform: rotate(-2deg); } /* photo tilts */
+
+/* ---- "Open to freelance" badge with a pulsing dot ---- */
+.badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 16px; margin-bottom: 24px;
+  border: 1px solid var(--line); border-radius: 999px;
+  font-size: 0.8rem; color: var(--muted);
+}
+.pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+.pulse::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: #4ade80;
+  animation: ping 1.8s ease-out infinite;   /* runs forever */
+}
+@keyframes ping {                            /* the animation's start and end states */
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-row .btn-outline { margin-left: 0; }    /* gap handles spacing, so cancel the old margin */
+
+/* ---- Sections ---- */
+.about-section { padding: 80px 0; border-top: 1px solid var(--line); }
+.about-title { margin-bottom: 40px; }
+
+/* ---- Timelines (dot on a line) ---- */
+.timelines { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.tl-heading {
+  font-family: var(--font-head); font-size: 0.85rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--accent); margin-bottom: 28px;
+}
+.timeline { position: relative; list-style: none; padding-left: 32px; }
+.timeline::before {                          /* the vertical line */
+  content: ""; position: absolute;
+  left: 6px; top: 0; bottom: 0; width: 2px; background: var(--line);
+}
+.tl-item { position: relative; padding-bottom: 40px; }
+.tl-item::before {                           /* the dot, pulled left onto the line */
+  content: ""; position: absolute;
+  left: -32px; top: 6px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg);           /* a ring that "cuts" the line around the dot */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.tl-item:hover::before {                     /* dot pops and glows on hover */
+  transform: scale(1.35);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 16px 2px var(--accent);
+}
+.tl-date { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.timeline h4 { font-family: var(--font-head); font-size: 1.2rem; margin: 4px 0; }
+.tl-org { color: var(--accent); font-size: 0.9rem; }
+.timeline ul { margin-top: 10px; padding-left: 18px; color: var(--muted); font-size: 0.9rem; }
+
+/* ---- Bento grid ---- */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);     /* 4 equal columns */
+  grid-auto-rows: 120px;                     /* each row 120px tall */
+  gap: 16px;
+}
+.tile-lg   { grid-column: span 2; grid-row: span 2; }  /* 2 wide x 2 tall */
+.tile-wide { grid-column: span 2; }                    /* 2 wide x 1 tall */
+
+.tile {
+  --c: var(--accent);                        /* each tool overrides this colour below */
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--text);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.tile:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  border-color: var(--c);
+  box-shadow: 0 12px 32px -12px var(--c);    /* glow in the tool's colour */
+}
+.app-icon {                                  /* the letter badge: Ps, Ai ... */
+  display: grid; place-items: center;
+  width: 56px; height: 56px;
+  border: 2px solid var(--c); border-radius: 14px;
+  color: var(--c);
+  font-family: var(--font-head); font-weight: 700; font-size: 1.3rem;
+  transition: transform 0.3s ease;
+}
+.tile:hover .app-icon { transform: scale(1.1) rotate(-6deg); }
+.tile-lg .app-icon { width: 96px; height: 96px; border-radius: 22px; font-size: 2.2rem; }
+.tile-name { font-size: 0.85rem; color: var(--muted); text-align: center; padding: 0 12px; }
+.tile-lg .tile-name { font-size: 1.1rem; color: var(--text); }
+
+.ps { --c: #31a8ff; }  .ai { --c: #ff9a00; }  /* tool colours: change freely */
+.fg { --c: #a259ff; }  .cv { --c: #00c4cc; }
+.note { border-style: dashed; }
+.cta { background: var(--accent); color: #000; font-weight: 500; border-color: var(--accent); text-align: center; padding: 0 16px; }
+.cta:hover { box-shadow: 0 12px 32px -12px var(--accent); }
+
+/* ---- Mobile ---- */
+@media (max-width: 800px) {
+  .about-hero { grid-template-columns: 1fr; gap: 40px; padding-top: 110px; }
+  .photo-frame { max-width: 300px; }
+  .timelines { grid-template-columns: 1fr; }
+  .bento { grid-template-columns: repeat(2, 1fr); }  /* spans still add up neatly in 2 columns */
+}
+
+/* ---- Respect people who turn animations off in their device settings ---- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .pulse::after { animation: none; }
+}
