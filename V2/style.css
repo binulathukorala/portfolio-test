@@ -223,3 +223,6 @@ footer { padding: 30px 5vw; text-align: center; color: var(--muted); font-size: 
   width: 20px;                 /* IMPORTANT: without a size, SVGs can blow up to fill the page */
   height: 20px;
 }
+
+/* ---------- 12. SUB PAGE ---------- */
+.subpage { padding: 100px 5vw 0; }
