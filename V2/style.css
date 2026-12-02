@@ -192,3 +192,34 @@ footer { padding: 30px 5vw; text-align: center; color: var(--muted); font-size: 
   .case { grid-template-columns: 1fr; gap: 8px; }
   .btn-outline { margin: 12px 0 0 0; }
 }
+
+/* ---------- 11. SOCIALS ---------- */
+.socials {
+  display: flex;               /* put the icons in a row */
+  justify-content: center;     /* centre the row (matches the centred contact section) */
+  gap: 16px;                   /* space between icons */
+  margin-top: 32px;            /* space above, away from the buttons */
+}
+
+.socials a {
+  width: 44px;                 /* a 44px square is a comfortable thumb target */
+  height: 44px;
+  display: flex;               /* centre the icon inside the circle */
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;          /* 50% turns a square into a circle */
+  color: var(--muted);         /* sets currentColor, so the icon is grey */
+  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.socials a:hover {
+  color: var(--accent);        /* gold on hover, using your existing variable */
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.socials svg {
+  width: 20px;                 /* IMPORTANT: without a size, SVGs can blow up to fill the page */
+  height: 20px;
+}
