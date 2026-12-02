@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<!--
+  index.html = the STRUCTURE and CONTENT of your site.
+  Think of it as the skeleton: headings, text, images, links.
+  Tags look like <tag> ... </tag>. Most things you see on screen are one tag.
+
+  FOLDER MAP (everything the site needs lives in this one folder):
+    index.html   <- this file
+    style.css    <- the look
+    script.js    <- the behaviour
+    images/      <- all your pictures, in sub-folders by category
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the site scale properly on phones. Never delete this line. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Binul Athukorala | Graphic Designer &amp; Photo Editor</title>
+  <meta name="description" content="Portfolio of Binul Athukorala: social media design, event promotion, merch launches and a recurring faculty noticeboard.">
+
+  <!-- Fonts from Google Fonts (needs internet, which GitHub Pages visitors have) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Connects the design file. Must match the file name exactly. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ========== NAVIGATION BAR ========== -->
+  <header class="nav">
+    <a href="#top" class="logo">BA.</a>
+    <nav>
+      <!-- href="#work" jumps to the element that has id="work" -->
+      <a href="#work">Work</a>
+      <a href="#case-studies">Case studies</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ========== HERO (first thing people see) ========== -->
+  <section class="hero" id="top">
+    <p class="eyebrow">Graphic design &middot; Photo editing &middot; Sri Lanka</p>
+    <h1>Binul<br>Athukorala<span class="dot">.</span></h1>
+    <p class="intro">
+      I design posts, posters and merch graphics that people actually stop to look at.
+      Real work for real audiences, built across university media teams and a faculty
+      noticeboard I kept running release after release.
+    </p>
+    <a class="btn" href="#work">See the work</a>
+  </section>
+
+  <!-- ========== WORK ========== -->
+  <main id="work">
+
+    <!--
+      HOW IMAGES WORK
+      Every piece is a <figure class="work"> containing an <img> and a <figcaption>.
+        src     = where the image file is (path starts from this index.html)
+        alt     = a text description (accessibility + Google)
+        width / height = the image's real size; lets the browser reserve space so the page doesn't jump while loading
+        loading="lazy" = only downloads when scrolled near, so the site stays fast
+      To add a piece: copy one <figure> block, paste it inside the same grid, change src, alt and caption.
+    -->
+
+    <!-- ===== Category 1: NOTICEBOARD (flagship) ===== -->
+    <section class="category" id="noticeboard">
+      <div class="cat-head">
+        <span class="num">01</span>
+        <h2>Faculty Noticeboard</h2>
+      </div>
+      <p class="cat-desc">
+        A recurring publication for the Association of Engineering Linguists. The template stays the same;
+        the content changes every release. Each release below shows its three page types:
+        long-form article, &ldquo;Did You Know?&rdquo; and quote or poem.
+      </p>
+
+      <!-- One .release block per PDF release. Copy a whole block to add the next one. -->
+      <div class="release">
+        <div class="release-meta">
+          <span class="release-date">Aug 2025</span>
+          <span class="release-info">16 pages</span>
+        </div>
+        <div class="release-pages">
+          <figure class="work">
+            <img src="images/noticeboard/2025-08-article.jpg" width="1075" height="1521" loading="lazy"
+                 alt="Noticeboard article page about NASA's Perseverance rover">
+            <figcaption>Article</figcaption>
+          </figure>
+          <figure class="work">
+            <img src="images/noticeboard/2025-08-did-you-know.jpg" width="1075" height="1521" loading="lazy"
+                 alt="Did You Know page about the oldest known black hole">
+            <figcaption>Did You Know?</figcaption>
+          </figure>
+          <figure class="work">
+            <img src="images/noticeboard/2025-08-quote.jpg" width="1075" height="1521" loading="lazy"
+                 alt="Quote page with a mountain landscape">
+            <figcaption>Quote</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="release">
+        <div class="release-meta">
+          <span class="release-date">Sep 2025</span>
+          <span class="release-info">16 pages</span>
+        </div>
+        <div class="release-pages">
+          <figure class="work">
+            <img src="images/noticeboard/2025-09-article.jpg" width="1075" height="1521" loading="lazy"
+                 alt="Noticeboard article page on hydrogen flying racers">
+            <figcaption>Article</figcaption>
+          </figure>
+          <figure class="work">
+            <img src="images/noticeboard/2025-09-did-you-know.jpg" width="1075" height="1521" loading="lazy"
+                 alt="Did You Know page about the evolution of data storage">
+            <figcaption>Did You Know?</figcaption>
+          </figure>
+          <figure class="work">
+            <img src="images/noticeboard/2025-09-poem.jpg" width="1075" height="1521" loading="lazy"
+                 alt="Poem page on a parchment-style background">
+            <figcaption>Poem</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="release">
+        <div class="release-meta">
+          <span class="release-date">Feb 2026</span>
+          <span class="release-info">19 pages</span>
+        </div>
+        <div class="release-pages">
+          <figure class="work">
+            <img src="images/noticeboard/2026-02-article.jpg" width="1075" height="1521" loading="lazy"
+                 alt="Event report page for the faculty Open Day 2026">
+            <figcaption>Event report</figcaption>
+          </figure>
+          <figure class="work">
+            <img src="images/noticeboard/2026-02-did-you-know.jpg" width="1075" height="1521" loading="lazy"
+                 alt="Did You Know page about detecting groundwater from satellites">
+            <figcaption>Did You Know?</figcaption>
+          </figure>
+          <figure class="work">
+            <img src="images/noticeboard/2026-02-quote.jpg" width="1075" height="1521" loading="lazy"
+                 alt="Quote page with a red moon over a dark landscape">
+            <figcaption>Quote</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="release">
+        <div class="release-meta">
+          <span class="release-date">Jul 2026</span>
+          <span class="release-info">16 pages</span>
+        </div>
+        <div class="release-pages">
+          <figure class="work">
+            <img src="images/noticeboard/2026-07-article.jpg" width="1075" height="1521" loading="lazy"
+                 alt="Noticeboard article page on autonomous robotics">
+            <figcaption>Article</figcaption>
+          </figure>
+          <figure class="work">
+            <img src="images/noticeboard/2026-07-did-you-know.jpg" width="1075" height="1521" loading="lazy"
+                 alt="Did You Know page about the Starlink satellite network">
+            <figcaption>Did You Know?</figcaption>
+          </figure>
+          <figure class="work">
+            <img src="images/noticeboard/2026-07-quote.jpg" width="1075" height="1521" loading="lazy"
+                 alt="Quote page with children playing under kites">
+            <figcaption>Quote</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="release">
+        <div class="release-meta">
+          <span class="release-date">Sep 2026</span>
+          <span class="release-info">16 pages</span>
+        </div>
+        <div class="release-pages">
+          <figure class="work">
+            <img src="images/noticeboard/2026-09-article.jpg" width="1075" height="1521" loading="lazy"
+                 alt="Noticeboard article page on the Artemis programme">
+            <figcaption>Article</figcaption>
+          </figure>
+          <figure class="work">
+            <img src="images/noticeboard/2026-09-did-you-know.jpg" width="1075" height="1521" loading="lazy"
+                 alt="Did You Know page about the Roman Space Telescope">
+            <figcaption>Did You Know?</figcaption>
+          </figure>
+          <figure class="work">
+            <img src="images/noticeboard/2026-09-quote.jpg" width="1075" height="1521" loading="lazy"
+                 alt="Quote page with a lone figure on a green hill">
+            <figcaption>Quote</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Category 2: EVENT PROMOTION ===== -->
+    <section class="category">
+      <div class="cat-head">
+        <span class="num">02</span>
+        <h2>Event Promotion</h2>
+      </div>
+      <p class="cat-desc">Countdowns, stall promos, recruitment calls and thank-you posts for different student associations.</p>
+      <div class="grid">
+
+        <figure class="work">
+          <img src="images/event/imeche-countdown.jpg" width="1200" height="1200" loading="lazy"
+               alt="Two days to go countdown post for an IMechE awareness session">
+          <figcaption>IMechE awareness countdown &middot; Association of Engineering</figcaption>
+        </figure>
+
+        <figure class="work">
+          <img src="images/event/frequency-stall.jpg" width="1080" height="1080" loading="lazy"
+               alt="Stall promotion post for iced tea mojito and flower bouquets">
+          <figcaption>Stall promo &middot; FREQUENCY Circle of NSBM</figcaption>
+        </figure>
+
+        <figure class="work">
+          <img src="images/event/frequency-interview-call.jpg" width="1200" height="1200" loading="lazy"
+               alt="Ready to lead? applications coming soon post with silhouettes on red">
+          <figcaption>Interview call teaser &middot; FREQUENCY Circle of NSBM</figcaption>
+        </figure>
+
+        <figure class="work">
+          <img src="images/event/frequency-thank-you.jpg" width="1080" height="1080" loading="lazy"
+               alt="Thank you post for the guitar workshop with a group photo">
+          <figcaption>Workshop thank-you &middot; FREQUENCY Circle of NSBM</figcaption>
+        </figure>
+
+        <figure class="work">
+          <img src="images/event/aoe-recruitment.jpg" width="1080" height="1080" loading="lazy"
+               alt="Recruitment post with silhouettes in front of tall windows">
+          <figcaption>Recruitment call &middot; Association of Engineering</figcaption>
+        </figure>
+
+        <figure class="work">
+          <img src="images/event/welcome-foe.jpg" width="1080" height="1080" loading="lazy"
+               alt="Welcome to the Faculty of Engineering post with an orientation photo">
+          <figcaption>Batch welcome &middot; Association of Engineering</figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- ===== Category 3: MERCH & LAUNCHES ===== -->
+    <section class="category">
+      <div class="cat-head">
+        <span class="num">03</span>
+        <h2>Merch &amp; Launches</h2>
+      </div>
+      <p class="cat-desc">T-shirt launch posts paired with size charts: one pair for the faculty, one for the band.</p>
+      <div class="grid">
+        <figure class="work">
+          <img src="images/merch/foe-tshirt-launch.jpg" width="1200" height="1200" loading="lazy"
+               alt="Official Faculty of Engineering T-shirt launch post in navy blue">
+          <figcaption>Faculty T-shirt launch &middot; Association of Engineering</figcaption>
+        </figure>
+        <figure class="work">
+          <img src="images/merch/foe-tshirt-size-chart.jpg" width="1200" height="1200" loading="lazy"
+               alt="Faculty of Engineering T-shirt size chart with measurements in inches">
+          <figcaption>Faculty T-shirt size chart &middot; Association of Engineering</figcaption>
+        </figure>
+        <figure class="work">
+          <img src="images/merch/frequency-tshirt-launch.jpg" width="1200" height="1200" loading="lazy"
+               alt="Official FREQUENCY black T-shirt launch post with price and order button">
+          <figcaption>Band T-shirt launch &middot; FREQUENCY Circle of NSBM</figcaption>
+        </figure>
+        <figure class="work">
+          <img src="images/merch/frequency-tshirt-size-chart.jpg" width="1200" height="1200" loading="lazy"
+               alt="FREQUENCY T-shirt size chart with chest, length and sleeve measurements">
+          <figcaption>Band T-shirt size chart &middot; FREQUENCY Circle of NSBM</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Category 4: OCCASION POSTS ===== -->
+    <section class="category">
+      <div class="cat-head">
+        <span class="num">04</span>
+        <h2>Occasion Posts</h2>
+      </div>
+      <p class="cat-desc">Poya days and celebrations, designed for stories and feeds, including a Sinhala-language post.</p>
+      <div class="grid">
+        <figure class="work">
+          <img src="images/occasion/esala-poya.jpg" width="1200" height="1200" loading="lazy"
+               alt="Esala Poya greeting with a Buddha silhouette against a full moon">
+          <figcaption>Esala Poya &middot; Association of Engineering Linguists</figcaption>
+        </figure>
+        <figure class="work">
+          <img src="images/occasion/binara-poya.jpg" width="1080" height="1920" loading="lazy"
+               alt="Binara Poya greeting with monks walking toward a moonlit lake">
+          <figcaption>Binara Poya &middot; Association of Engineering Linguists</figcaption>
+        </figure>
+        <figure class="work">
+          <img src="images/occasion/ill-poya.jpg" width="1080" height="1920" loading="lazy"
+               alt="Ill Poya greeting with a glowing bodhi tree">
+          <figcaption>Ill Poya &middot; Association of Engineering Linguists</figcaption>
+        </figure>
+        <figure class="work">
+          <img src="images/occasion/nikini-poya.jpg" width="1200" height="1200" loading="lazy"
+               alt="Nikini Poya greeting with a lit perahera elephant at night">
+          <figcaption>Nikini Poya &middot; Association of Engineering Linguists</figcaption>
+        </figure>
+        <figure class="work">
+          <img src="images/occasion/poson-poya-sinhala.jpg" width="1080" height="1080" loading="lazy"
+               alt="Poson Poya greeting in Sinhala with a monk and a full moon">
+          <figcaption>Poson Poya (Sinhala) &middot; Association of Engineering</figcaption>
+        </figure>
+        <figure class="work">
+          <img src="images/occasion/mothers-day.jpg" width="1200" height="1200" loading="lazy"
+               alt="Mother's Day post with a mother helping a toddler walk">
+          <figcaption>Mother's Day &middot; Association of Engineering Linguists</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Category 5: CONCEPT WORK ===== -->
+    <section class="category">
+      <div class="cat-head">
+        <span class="num">05</span>
+        <h2>Concept Work</h2>
+      </div>
+      <p class="cat-desc">Personal practice pieces made to sharpen Photoshop skills, with no association branding.</p>
+      <div class="grid grid-wide">
+        <figure class="work">
+          <img src="images/concept/lumen-event-poster.jpg" width="1080" height="1350" loading="lazy"
+               alt="Neon Horizon rooftop sunset sessions event poster for a fictional brand called Lumen">
+          <figcaption>Lumen event poster &middot; designed from a client brief (the brief itself was AI-generated)</figcaption>
+        </figure>
+        <figure class="work">
+          <img src="images/concept/avengers-poster-practice.jpg" width="1200" height="1778" loading="lazy"
+               alt="Movie poster practice piece with a green-toned Hulk figure and Avengers title">
+          <figcaption>Movie poster practice &middot; fan concept, Photoshop compositing</figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== CASE STUDIES ========== -->
+  <section class="case-studies" id="case-studies">
+    <h2 class="section-title">Case studies</h2>
+
+    <article class="case">
+      <h3>Faculty Noticeboard</h3>
+      <dl>
+        <dt>The task</dt>
+        <dd>Keep a faculty-wide noticeboard fresh and consistent for the Association of Engineering Linguists, with new content roughly every two weeks.</dd>
+        <dt>What I made</dt>
+        <dd>A reusable template system with three page types (long-form articles, &ldquo;Did You Know?&rdquo; posts, and quote or poem pages) edited and laid out as a PDF release each time, mostly 16 pages.</dd>
+        <dt>Result</dt>
+        <dd>[Add: total number of releases, how long you ran it, any feedback or reach]</dd>
+      </dl>
+    </article>
+
+    <article class="case">
+      <h3>Scale Factor campaign</h3>
+      <dl>
+        <dt>The task</dt>
+        <dd>Promote Scale Factor, an Association of Engineering Linguists event held at NSBM Green University, from announcement to thank-you.</dd>
+        <dt>What I made</dt>
+        <dd>A blueprint-style post series that follows the event from start to finish: reveal, three-day countdown, day-before, day-of, and a thank-you featuring a photo from the event.</dd>
+        <dt>Result</dt>
+        <dd>[Add: turnout, reach or feedback]</dd>
+      </dl>
+
+      <!-- A row of images that spans the full width of the case study -->
+      <div class="case-strip">
+        <img src="images/event/scalefactor-1-intro.jpg" width="1000" height="1000" loading="lazy" alt="Scale Factor introduction post">
+        <img src="images/event/scalefactor-2-three-days.jpg" width="1000" height="1000" loading="lazy" alt="Scale Factor three days to go post">
+        <img src="images/event/scalefactor-3-tomorrow.jpg" width="1000" height="1000" loading="lazy" alt="Scale Factor happening tomorrow post">
+        <img src="images/event/scalefactor-4-today.jpg" width="1000" height="1000" loading="lazy" alt="Scale Factor happening today post">
+        <img src="images/event/scalefactor-5-thank-you.jpg" width="1000" height="1000" loading="lazy" alt="Scale Factor thank-you post with an event photo">
+      </div>
+    </article>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section class="contact" id="contact">
+    <h2>Let's work<br>together<span class="dot">.</span></h2>
+    <p>Have a project in mind? Message me.</p>
+
+    <!--
+      WhatsApp link format: https://wa.me/ then the number with country code, no + and no spaces.
+      Sri Lanka example: 0771234567 becomes 94771234567 (drop the leading 0, add 94).
+      Replace the X's below with your number.
+    -->
+    <a class="btn" href="https://wa.me/94XXXXXXXXX" target="_blank" rel="noopener">WhatsApp me</a>
+
+    <!-- mailto: opens the visitor's email app. Replace the placeholder (twice) with your email. -->
+    <a class="btn btn-outline" href="mailto:xxxxxxx@xxxxx.com">xxxxxxx@xxxxx.com</a>
+  </section>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Binul Athukorala</p>
+    <p class="fine-print">
+      Work shown was created as a media team member for student associations at NSBM Green University.
+      Logos belong to their respective organisations; their appearance here does not imply endorsement.
+    </p>
+  </footer>
+
+  <!-- Lightbox: a dark overlay that shows an image large. Hidden until an image is clicked. -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <!-- No src here on purpose: script.js fills it in when an image is clicked -->
+    <img alt="">
+  </div>
+
+  <!-- JavaScript goes at the bottom so the page content loads first -->
+  <script src="script.js"></script>
+</body>
+</html>
