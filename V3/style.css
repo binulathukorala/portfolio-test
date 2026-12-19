@@ -1,0 +1,426 @@
+/*
+  style.css = the LOOK of your site.
+  Rule format:   selector { property: value; }
+  The selector says WHAT to style (e.g. h1, .btn), the properties say HOW.
+  A "." before a name (.btn) targets elements with class="btn" in the HTML.
+*/
+
+/* ---------- 1. COLOURS & FONTS (change the whole look from here) ---------- */
+:root {
+  --bg: #0a0a0a;          /* page background: near-black */
+  --surface: #141414;     /* cards behind images */
+  --text: #f2f0eb;        /* main text: warm off-white */
+  --muted: #8a8a85;       /* secondary text */
+  --accent: #c8a96a;      /* the premium gold accent. Try #ff4d2e for a bolder red-orange */
+  --line: #262626;        /* thin divider lines */
+
+  --font-head: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+/* ---------- 2. RESET: remove browser default spacing so we start clean ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }  /* smooth scrolling for # links */
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ---------- 3. NAVIGATION ---------- */
+.nav {
+  position: fixed;               /* stays at top while scrolling */
+  top: 0; left: 0; right: 0;
+  z-index: 10;                   /* sits above everything else */
+  display: flex;                 /* flexbox: puts children in a row */
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5vw;
+  background: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(10px);   /* frosted-glass effect */
+  border-bottom: 1px solid var(--line);
+}
+.logo { font-family: var(--font-head); font-weight: 700; font-size: 1.3rem; }
+.nav nav a { margin-left: 28px; font-size: 0.9rem; color: var(--muted); transition: color 0.2s; }
+.nav nav a:hover { color: var(--accent); }
+
+/* ---------- 4. HERO ---------- */
+.hero {
+  min-height: 100vh;             /* full screen height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 5vw 60px;
+}
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+  margin-bottom: 24px;
+}
+h1 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  /* clamp(min, ideal, max): text grows with screen width but never too small/big */
+  font-size: clamp(3.2rem, 11vw, 9rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.dot { color: var(--accent); }
+.intro { max-width: 520px; margin: 32px 0 40px; color: var(--muted); font-size: 1.05rem; }
+
+/* ---------- 5. BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 14px 32px;
+  background: var(--accent);
+  color: #000;
+  font-weight: 500;
+  border: 1px solid var(--accent);
+  transition: transform 0.2s, background 0.2s;
+}
+.btn:hover { transform: translateY(-3px); }
+.btn-outline { background: transparent; color: var(--text); border-color: var(--line); margin-left: 12px; }
+.btn-outline:hover { border-color: var(--accent); }
+
+/* ---------- 6. WORK CATEGORIES ---------- */
+main { padding: 0 5vw; }
+.category { padding: 80px 0; border-top: 1px solid var(--line); }
+.cat-head { display: flex; align-items: baseline; gap: 20px; }
+.num { font-family: var(--font-head); color: var(--accent); font-size: 1rem; }
+h2 { font-family: var(--font-head); font-size: clamp(1.8rem, 5vw, 3rem); letter-spacing: -0.02em; }
+.cat-desc { color: var(--muted); margin: 8px 0 36px 44px; max-width: 640px; }
+.cat-note {
+  font-size: 0.72rem;          /* same size as .fine-print */
+  color: var(--muted);
+  opacity: 0.7;                /* same faded look as .fine-print */
+  max-width: 640px;            /* same width limit as .cat-desc */
+  margin: 0 0 36px 44px;   /* top, right, bottom, left (explained below) */
+}
+/* when a description is followed by a note, shrink the description's bottom gap */
+.cat-desc:has(+ .cat-note) { margin-bottom: 8px; }
+/* Archive page header: no section number, so no indent, and even spacing */
+.subpage .cat-desc,
+.subpage .cat-note { margin-left: 0; }
+.subpage .category { padding-top: 48px; }
+.subpage .cat-note { margin-bottom: 48px; }
+
+/* CSS GRID: auto-fill makes as many columns as fit, each at least 260px wide.
+   On a phone that becomes 1 column automatically. No extra code needed.
+   align-items: start lets tall images (stories) and square ones sit together
+   without being cropped or stretched. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.grid-wide { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+
+.work { background: var(--surface); }
+.work img {
+  width: 100%;
+  height: auto;                  /* keep each image's natural shape: no cropping */
+  display: block;
+  cursor: zoom-in;
+  transition: opacity 0.2s;
+}
+.work img:hover { opacity: 0.85; }
+figcaption { padding: 12px 14px; font-size: 0.8rem; color: var(--muted); }
+
+/* ---------- 6b. NOTICEBOARD RELEASES ---------- */
+/* Each release is a row: date on the left, three pages on the right */
+.release {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 32px;
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+}
+.release:first-of-type { border-top: none; }
+.release-meta { display: flex; flex-direction: column; }
+.release-date { font-family: var(--font-head); font-size: 1.6rem; font-weight: 700; }
+.release-info { color: var(--muted); font-size: 0.85rem; }
+.release-pages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* always three pages side by side */
+  gap: 16px;
+}
+.release-pages figcaption { padding: 8px 10px; font-size: 0.75rem; }
+
+/* ---------- 7. CASE STUDIES ---------- */
+.case-studies { padding: 80px 5vw; border-top: 1px solid var(--line); }
+.section-title { margin-bottom: 40px; }
+.case { padding: 32px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 2fr; gap: 32px; }
+.case h3 { font-family: var(--font-head); font-size: 1.5rem; }
+dt { color: var(--accent); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; margin-top: 16px; }
+dt:first-child { margin-top: 0; }
+dd { color: var(--muted); }
+
+/* The row of images inside a case study: spans both columns (1 / -1 = first to last line) */
+.case-strip {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+.case-strip img { width: 100%; height: auto; display: block; cursor: zoom-in; transition: opacity 0.2s; }
+.case-strip img:hover { opacity: 0.85; }
+
+/* ---------- 8. CONTACT & FOOTER ---------- */
+.contact { padding: 120px 5vw; border-top: 1px solid var(--line); text-align: center; }
+.contact h2 { font-size: clamp(2.5rem, 8vw, 6rem); line-height: 1; }
+.contact p { color: var(--muted); margin: 24px 0 36px; }
+.contact .btn { align-self: auto; }
+footer { padding: 30px 5vw; text-align: center; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--line); }
+.fine-print { max-width: 560px; margin: 10px auto 0; font-size: 0.72rem; opacity: 0.7; }
+
+/* ---------- 9. LIGHTBOX (image popup) ---------- */
+.lightbox {
+  position: fixed; inset: 0;     /* covers the whole screen */
+  background: rgba(0, 0, 0, 0.95);
+  display: none;                 /* hidden by default */
+  align-items: center; justify-content: center;
+  z-index: 100; cursor: zoom-out;
+}
+.lightbox.open { display: flex; }   /* JavaScript adds the "open" class to show it */
+.lightbox img { max-width: 92vw; max-height: 92vh; }
+
+/* ---------- 10. MOBILE TWEAKS ---------- */
+/* Rules inside @media only apply on screens 700px wide or narrower */
+@media (max-width: 700px) {
+  .nav nav a { margin-left: 16px; }
+  .cat-desc { margin-left: 0; }
+  .release { grid-template-columns: 1fr; gap: 12px; }
+  .release-pages { gap: 8px; }
+  .release-pages figcaption { font-size: 0.65rem; padding: 6px; }
+  .case { grid-template-columns: 1fr; gap: 8px; }
+  .btn-outline { margin: 12px 0 0 0; }
+  .cat-note { margin-left: 0; }
+}
+
+/* ---------- 11. SOCIALS ---------- */
+.socials {
+  display: flex;               /* put the icons in a row */
+  justify-content: center;     /* centre the row (matches the centred contact section) */
+  gap: 16px;                   /* space between icons */
+  margin-top: 32px;            /* space above, away from the buttons */
+}
+
+.socials a {
+  width: 44px;                 /* a 44px square is a comfortable thumb target */
+  height: 44px;
+  display: flex;               /* centre the icon inside the circle */
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;          /* 50% turns a square into a circle */
+  color: var(--muted);         /* sets currentColor, so the icon is grey */
+  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.socials a:hover {
+  color: var(--accent);        /* gold on hover, using your existing variable */
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.socials svg {
+  width: 20px;                 /* IMPORTANT: without a size, SVGs can blow up to fill the page */
+  height: 20px;
+}
+
+/* ---------- 12. SUB PAGE ---------- */
+.subpage { padding: 100px 5vw 0; }
+.more {
+  margin-top: 32px;
+  text-align: center;
+}
+
+/* ================= ABOUT PAGE ================= */
+
+.about { padding: 0 5vw; }
+.accent { color: var(--accent); }
+
+/* ---- Scroll reveal: starts hidden and shifted down, JS adds .visible ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: var(--delay, 0s);   /* reads the style="--delay: ..." value, default 0 */
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ---- Intro section ---- */
+.about-hero {
+  display: grid;
+  grid-template-columns: minmax(260px, 380px) 1fr;   /* photo column, then text takes the rest */
+  gap: 64px;
+  align-items: center;
+  min-height: 80vh;
+  padding: 140px 0 60px;
+}
+.about-h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); margin-bottom: 20px; }
+.about-text p { color: var(--muted); max-width: 520px; margin-bottom: 32px; }
+
+/* ---- Photo: arch shape with an offset gold outline ----
+   Shape: top corners are 50% (a half-circle), bottom corners are a small 24px.
+   The slash separates horizontal radii from vertical radii.
+   To change the shape later, edit --arch:  50% = circle,  24px = rounded square. */
+.photo-frame {
+  --arch: 50% 50% 24px 24px / 40% 40% 24px 24px;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;                 /* portrait box */
+}
+.photo-frame::before {                 /* the gold outline sitting behind the photo */
+  content: "";
+  position: absolute; inset: 0;
+  border: 2px solid var(--accent);
+  border-radius: var(--arch);
+  transform: translate(14px, 14px);
+  transition: transform 0.4s ease;
+}
+.photo-frame img,
+.photo-placeholder {
+  position: relative;                  /* sits above the outline */
+  width: 100%; height: 100%;
+  object-fit: cover;                   /* fills the shape without stretching */
+  object-position: center;             /* change to "center 20%" to move the crop */
+  border-radius: var(--arch);
+  display: block;
+  transition: transform 0.4s ease;
+}
+.photo-placeholder {
+  display: grid; place-items: center; text-align: center; padding: 20px;
+  background: var(--surface); color: var(--muted); font-size: 0.9rem;
+}
+.photo-frame:hover::before { transform: translate(22px, 22px); }   /* outline slides away */
+.photo-frame:hover img,
+.photo-frame:hover .photo-placeholder { transform: rotate(-2deg); } /* photo tilts */
+
+/* ---- "Open to freelance" badge with a pulsing dot ---- */
+.badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 16px; margin-bottom: 24px;
+  border: 1px solid var(--line); border-radius: 999px;
+  font-size: 0.8rem; color: var(--muted);
+}
+.pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+.pulse::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: #4ade80;
+  animation: ping 1.8s ease-out infinite;   /* runs forever */
+}
+@keyframes ping {                            /* the animation's start and end states */
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-row .btn-outline { margin-left: 0; }    /* gap handles spacing, so cancel the old margin */
+
+/* ---- Sections ---- */
+.about-section { padding: 80px 0; border-top: 1px solid var(--line); }
+.about-title { margin-bottom: 40px; }
+
+/* ---- Timelines (dot on a line) ---- */
+.timelines { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.tl-heading {
+  font-family: var(--font-head); font-size: 0.85rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--accent); margin-bottom: 28px;
+}
+.timeline { position: relative; list-style: none; padding-left: 32px; }
+.timeline::before {                          /* the vertical line */
+  content: ""; position: absolute;
+  left: 6px; top: 0; bottom: 0; width: 2px; background: var(--line);
+}
+.tl-item { position: relative; padding-bottom: 40px; }
+.tl-item::before {                           /* the dot, pulled left onto the line */
+  content: ""; position: absolute;
+  left: -32px; top: 6px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg);           /* a ring that "cuts" the line around the dot */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.tl-item:hover::before {                     /* dot pops and glows on hover */
+  transform: scale(1.35);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 16px 2px var(--accent);
+}
+.tl-date { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.timeline h4 { font-family: var(--font-head); font-size: 1.2rem; margin: 4px 0; }
+.tl-org { color: var(--accent); font-size: 0.9rem; }
+.timeline ul { margin-top: 10px; padding-left: 18px; color: var(--muted); font-size: 0.9rem; }
+
+/* ---- Bento grid ---- */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);     /* 4 equal columns */
+  grid-auto-rows: 120px;                     /* each row 120px tall */
+  gap: 16px;
+}
+.tile-lg   { grid-column: span 2; grid-row: span 2; }  /* 2 wide x 2 tall */
+.tile-wide { grid-column: span 2; }                    /* 2 wide x 1 tall */
+
+.tile {
+  --c: var(--accent);                        /* each tool overrides this colour below */
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--text);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.tile:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  border-color: var(--c);
+  box-shadow: 0 12px 32px -12px var(--c);    /* glow in the tool's colour */
+}
+.app-icon {                                  /* the letter badge: Ps, Ai ... */
+  display: grid; place-items: center;
+  width: 56px; height: 56px;
+  border: 2px solid var(--c); border-radius: 14px;
+  color: var(--c);
+  font-family: var(--font-head); font-weight: 700; font-size: 1.3rem;
+  transition: transform 0.3s ease;
+}
+.tile:hover .app-icon { transform: scale(1.1) rotate(-6deg); }
+.tile-lg .app-icon { width: 96px; height: 96px; border-radius: 22px; font-size: 2.2rem; }
+.tile-name { font-size: 0.85rem; color: var(--muted); text-align: center; padding: 0 12px; }
+.tile-lg .tile-name { font-size: 1.1rem; color: var(--text); }
+
+.ps { --c: #31a8ff; }  .ai { --c: #ff9a00; }  /* tool colours: change freely */
+.fg { --c: #a259ff; }  .cv { --c: #00c4cc; }
+.note { border-style: dashed; }
+.cta { background: var(--accent); color: #000; font-weight: 500; border-color: var(--accent); text-align: center; padding: 0 16px; }
+.cta:hover { box-shadow: 0 12px 32px -12px var(--accent); }
+
+/* ---- Mobile ---- */
+@media (max-width: 800px) {
+  .about-hero { grid-template-columns: 1fr; gap: 40px; padding-top: 110px; }
+  .photo-frame { max-width: 300px; }
+  .timelines { grid-template-columns: 1fr; }
+  .bento { grid-template-columns: repeat(2, 1fr); }  /* spans still add up neatly in 2 columns */
+}
+
+/* ---- Respect people who turn animations off in their device settings ---- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .pulse::after { animation: none; }
+}
+
+
+.work-page { padding-top: 72px; }                       /* clears the fixed nav bar */
+.work-page .category:first-of-type { border-top: none; } /* avoids a double line under the nav */
+.work-cta { text-align: center; padding: 20px 5vw 100px; }
