@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<!--
+  index.html = the STRUCTURE and CONTENT of your site.
+  Think of it as the skeleton: headings, text, images, links.
+  Tags look like <tag> ... </tag>. Most things you see on screen are one tag.
+
+  FOLDER MAP (everything the site needs lives in this one folder):
+    index.html   <- this file
+    style.css    <- the look
+    script.js    <- the behaviour
+    images/      <- all your pictures, in sub-folders by category
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the site scale properly on phones. Never delete this line. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Binul Athukorala | Graphic Designer &amp; Photo Editor</title>
+  <meta name="description" content="Portfolio of Binul Athukorala: Engineering Undergrad, Graphic Designer">
+
+  <!-- Fonts from Google Fonts (needs internet, which GitHub Pages visitors have) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Connects the design file. Must match the file name exactly. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ========== NAVIGATION BAR ========== -->
+  <header class="nav">
+    <a href="#top" class="logo">BA.</a>
+    <nav>
+      <!-- href="#work" jumps to the element that has id="work" -->
+      <a href="#work">Work</a>
+      <a href="#case-studies">Case studies</a>
+      <a href="about.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+<main class="about">
+
+    <!-- ========== 1. INTRO: photo + text ========== -->
+    <section class="about-hero">
+
+      <!-- "reveal" = fades and slides in when scrolled into view (script.js handles it) -->
+      <div class="photo-frame reveal">
+        <!--
+          PHOTO GUIDE
+          TO ADD YOUR PHOTO:
+            1. Save it as images/about/me.jpg (portrait works best, about 800x1000px, under 300KB).
+            2. Delete the <div class="photo-placeholder"> line below.
+            3. Remove the comment markers around the <img> line to switch it on.
+          TO REPLACE IT LATER:
+            Save the new photo with the SAME file name (me.jpg) and overwrite the old one.
+            No code changes needed. If the old one still shows, hard-refresh (Ctrl+Shift+R).
+            If you use a different file name, change the src below to match.
+          TO ADJUST THE CROP:
+            In style.css, find ".photo-frame img" and change object-position,
+            e.g. "center 20%" shows more of the top of the photo.
+        -->
+        <!--<div class="photo-placeholder">Your photo here<br>(see the guide in the code)</div> -->
+      <img src="images/about/me.jpg" alt="Binul Athukorala at an event" width="800" height="1000">
+      </div>
+
+      <!-- style="--delay: 0.15s" staggers the animation so this block appears slightly after the photo -->
+      <div class="about-text reveal" style="--delay: 0.15s">
+        <span class="badge"><span class="pulse"></span>Open to freelance work</span>
+        <h1 class="about-h1">Hi, I'm <span class="accent">Binul</span>.</h1>
+        <p>
+        I'm a first-year undergraduate at NSBM Green University, studying Mechanical and Mechatronics Engineering.
+        Alongside my degree, I work as a graphic designer and editor based in Sri Lanka. I create visual content for student associations at NSBM.
+        I enjoy turning ideas into clean, engaging visuals that people actually stop and look at.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href="work.html">View my work</a>
+          <a class="btn btn-outline" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 2. TIMELINES ========== -->
+    <section class="about-section">
+      <h2 class="about-title reveal">Experience &amp; Education</h2>
+
+      <div class="timelines">
+
+        <!-- Experience column -->
+        <div class="reveal">
+          <h3 class="tl-heading">Experience</h3>
+          <ol class="timeline">
+
+            <!-- ONE <li> = ONE DOT. Copy a whole <li>...</li> to add an entry. -->
+            <li class="tl-item">
+              <span class="tl-date">Jun 2026 &ndash; Present</span>
+              <h4>Director of Editorial Coordination</h4>
+              <p class="tl-org">IET On Campus-NSBM Green University</p>
+              <ul>
+                <!-- <li>Edited and laid out a recurring noticeboard publication.</li>
+                <li>Designed reusable templates for articles, Did You Know posts and quotes.</li> -->
+              </ul>
+            </li>
+
+            <li class="tl-item">
+              <span class="tl-date">Jul 2026 &ndash; Present</span>
+              <h4>Co-Editor</h4>
+              <p class="tl-org">Association of Engineering Linguists &middot; NSBM</p>
+              <ul>
+                <!-- <li>Designed stall promos, T-shirt launch posts and recruitment teasers.</li> -->
+              </ul>
+            </li>
+            
+            <li class="tl-item">
+              <span class="tl-date">Mar 2026 &ndash; Present</span>
+              <h4>Media Team Member</h4>
+              <p class="tl-org">Association of Engineering &middot; NSBM</p>
+              <ul>
+                <!-- <li>Designed stall promos, T-shirt launch posts and recruitment teasers.</li> -->
+              </ul>
+            </li>
+            
+          </ol>
+        </div>
+
+        <!-- Education column -->
+        <div class="reveal" style="--delay: 0.15s">
+          <h3 class="tl-heading">Education</h3>
+          <ol class="timeline">
+
+            <li class="tl-item">
+              <span class="tl-date">Feb 2026 &ndash; Present</span>
+              <h4>BEng (Hons) Mechanical and Mechatronics Engineering</h4>
+              <p class="tl-org">NSBM Green University</p>
+          <!--
+              <ul>
+                <li>[Optional: a relevant module or project]</li>
+              </ul> -->
+            </li>
+<!--
+            <li class="tl-item">
+              <span class="tl-date">Ongoing</span>
+              <h4>Self-directed design practice</h4>
+              <p class="tl-org">Photoshop &amp; Illustrator</p>
+              <ul>
+                <li>Practice briefs, poster concepts and tutorials.</li>
+              </ul>
+            </li>
+-->
+          </ol>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== 3. TOOLS (bento grid) ========== -->
+    <section class="about-section">
+      <h2 class="about-title reveal">Tools I use</h2>
+
+      <!--
+        BENTO RULES: the grid is 4 columns wide. Tile sizes must add up to a full rectangle:
+          tile-lg = 2 wide x 2 tall (4 cells), tile-wide = 2 cells, plain tile = 1 cell.
+        Current total: 4 + 2 + 1 + 1 + 2 + 2 = 12 cells = 4 columns x 3 rows. No gaps.
+        If you add or remove a tile, rebalance the total or you'll get holes.
+        Order = most used to least used.
+      -->
+      <div class="bento reveal">
+        <div class="tile tile-lg ps"><span class="app-icon">Ps</span><span class="tile-name">Photoshop</span></div>
+        <div class="tile tile-wide ai"><span class="app-icon">Ai</span><span class="tile-name">Illustrator</span></div>
+        <div class="tile fg"><span class="app-icon">Fg</span><span class="tile-name">Figma</span></div>
+        <div class="tile cv"><span class="app-icon">Cv</span><span class="tile-name">Canva</span></div>
+        <div class="tile tile-wide note"><span class="tile-name">Always learning something new.</span></div>
+        <a class="tile tile-wide cta" href="#contact">Have a project? Let's talk &rarr;</a>
+      </div>
+    </section>
+
+  </main>
+
+  
+
+  <!-- ========== CONTACT ========== -->
+  <section class="contact" id="contact">
+    <h2>Let's work<br>together<span class="dot">.</span></h2>
+    <p>Have a project in mind? Message me.</p>
+
+    <!--
+      WhatsApp link format: https://wa.me/ then the number with country code, no + and no spaces.
+      Sri Lanka example: 0771234567 becomes 94771234567 (drop the leading 0, add 94).
+      Replace the X's below with your number.
+    -->
+    <a class="btn" href="https://wa.me/94770787660" target="_blank" rel="noopener">WhatsApp me</a>
+
+    <!-- mailto: opens the visitor's email app. Replace the placeholder (twice) with your email. -->
+    <a class="btn btn-outline" href="mailto:adbnathukorala@gmail.com">adbnathukorala@gmail.com</a>
+
+    
+ <div class="socials">
+   <a href="https://instagram.com/binulathukorala"
+     target="_blank" rel="noopener"
+     aria-label="Instagram">
+     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+       <title>instagram</title>
+       <path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5a5 5 0 0 1-5 5a5 5 0 0 1-5-5a5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3"/>
+     </svg>
+   </a>
+
+      <a href="https://facebook.com/share/1BNNJmr56h/"
+     target="_blank" rel="noopener"
+     aria-label="Facebook">
+     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+       <title>baseline-facebook</title>
+       <path fill="currentColor" d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95"/>
+     </svg>
+   </a>
+
+      <a href="https://linkedin.com/in/binulathukorala"
+     target="_blank" rel="noopener"
+     aria-label="LinkedIn">
+     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+       <title>linkedin</title>
+       <path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z"/>
+     </svg>
+   </a>
+   
+  </section>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Binul Athukorala</p>
+    <p class="fine-print">
+      *Work created for university student associations. Logos belong to their respective owners.
+    </p>
+  </footer>
+
+  <!-- Lightbox: a dark overlay that shows an image large. Hidden until an image is clicked. -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <!-- No src here on purpose: script.js fills it in when an image is clicked -->
+    <img alt="">
+  </div>
+
+  <!-- JavaScript goes at the bottom so the page content loads first -->
+  <script src="script.js"></script>
+</body>
+</html>
