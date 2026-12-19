@@ -419,3 +419,8 @@ footer { padding: 30px 5vw; text-align: center; color: var(--muted); font-size: 
   .reveal { opacity: 1; transform: none; transition: none; }
   .pulse::after { animation: none; }
 }
+
+
+.work-page { padding-top: 72px; }                       /* clears the fixed nav bar */
+.work-page .category:first-of-type { border-top: none; } /* avoids a double line under the nav */
+.work-cta { text-align: center; padding: 20px 5vw 100px; }
